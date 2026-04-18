@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https://a.espncdn.com https://espncdn.com; connect-src https://site.api.espn.com; font-src 'self';" />
+  <title>NBA Live Scores</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">
+        <img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nba.png" alt="NBA" class="nba-logo" />
+        <span>NBA <strong>Live</strong></span>
+      </div>
+      <div class="nav-right">
+        <span id="date-label"></span>
+        <div class="refresh-badge" id="refresh-badge">
+          <span class="refresh-dot"></span>
+          <span id="last-updated">Loading…</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="filters">
+      <button class="filter-btn active" data-filter="all">All Games</button>
+      <button class="filter-btn" data-filter="in">Live</button>
+      <button class="filter-btn" data-filter="pre">Upcoming</button>
+      <button class="filter-btn" data-filter="post">Final</button>
+    </div>
+    <div id="scoreboard"></div>
+  </main>
+
+  <div id="modal-overlay" class="hidden">
+    <div id="modal">
+      <button id="modal-close">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
